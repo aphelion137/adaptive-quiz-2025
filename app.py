@@ -109,6 +109,7 @@ def clear_quiz_state():
         "voc_pairs", "voc_answers",
         "shape_questions", "shape_answers",
         "math_submitted", "voc_submitted", "shape_submitted",
+        "result_saved",
     )
     # session_state에 있는 키들 중 퀴즈 관련된 것만 삭제
     for k in list(st.session_state.keys()):
@@ -502,16 +503,19 @@ def check_and_show_result(
     st.success(f"정확도 : {score * 100:.1f}%")
 
     # 점수랑 기록 저장
-    user[quiz].append(score)
-    # 상세 기록도 history에 추가
-    user.setdefault("history", []).append(
-        {
-            "time": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            "type": quiz,
-            "score": round(score * 100, 1),
-        }
-    )
-    save_json(DATA_FILE, USERS)
+    # [완료하기]를 누를 때도 이 화면이 다시 그려지므로 응시 한 번에 한 번만 저장
+    if not st.session_state.get("result_saved"):
+        st.session_state.result_saved = True
+        user[quiz].append(score)
+        # 상세 기록도 history에 추가
+        user.setdefault("history", []).append(
+            {
+                "time": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                "type": quiz,
+                "score": round(score * 100, 1),
+            }
+        )
+        save_json(DATA_FILE, USERS)
 
     # 완료하기 버튼: 성적 확인 후 대시보드로 이동
     if st.button("완료하기"):
