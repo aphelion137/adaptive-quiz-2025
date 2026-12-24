@@ -48,7 +48,7 @@ def load_json(path: pathlib.Path, default):
 def save_json(path: pathlib.Path, obj):
     # json 파일로 저장. 한글 깨짐 방지 위해 ensure_ascii=False
     # indent=2로 저장하면 보기 편함
-    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2))
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
 
 # ───────────────────────── Skill Helpers ─────────────────────
 def skill_level(best_ratio: float) -> str:
