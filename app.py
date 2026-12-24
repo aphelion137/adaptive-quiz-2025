@@ -395,7 +395,7 @@ def show_shape(user):
         img_path = generate_polygon_image(sides)
         st.image(img_path, width=150)
         st.session_state.shape_answers[i] = st.text_input(
-            f"{i+1}. 몇각형인가요?", value=st.session_state.shape_answers[i], key=f"shape_input_{i}"
+            f"{i+1}\\. 몇각형인가요?", value=st.session_state.shape_answers[i], key=f"shape_input_{i}"
         )
     
     if st.button("제출", key="shape_submit"):
