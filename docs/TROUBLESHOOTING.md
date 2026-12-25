@@ -15,7 +15,7 @@
 - **원인**: `import streamlit as st`를 쓰던 줄 중간에 새 판 전체가 끼어 들어가, 새 판과 옛 판이 한 파일에 이어 붙었다.
 - **해결**: 겹친 부분을 지워 한 판만 남겼다.
 - **결과**: 926줄이 526줄이 되고 컴파일된다.
-- **커밋**: 생긴 곳 [`a726b3f`](https://github.com/aphelion137/adaptive-quiz-platform/commit/a726b3f), 고친 곳 [`340ceab`](https://github.com/aphelion137/adaptive-quiz-platform/commit/340ceab)
+- **커밋**: 생긴 곳 [`a726b3f`](https://github.com/aphelion137/adaptive-quiz-2025/commit/a726b3f), 고친 곳 [`340ceab`](https://github.com/aphelion137/adaptive-quiz-2025/commit/340ceab)
 
 ### 2. 결과 화면의 [다시 하기]가 동작하지 않음
 
@@ -39,7 +39,7 @@
   ```
 
 - **결과**: 결과 화면의 버튼이 동작한다. 버튼은 [완료하기]로 바꾸고 누르면 대시보드로 가게 했다. 이 방식이 [6번](#6-퀴즈-결과가-두-번씩-저장됨)의 원인이 되었다.
-- **커밋**: 첫 판 [`ebbcce5`](https://github.com/aphelion137/adaptive-quiz-platform/commit/ebbcce5), 고친 곳 [`340ceab`](https://github.com/aphelion137/adaptive-quiz-platform/commit/340ceab)
+- **커밋**: 첫 판 [`ebbcce5`](https://github.com/aphelion137/adaptive-quiz-2025/commit/ebbcce5), 고친 곳 [`340ceab`](https://github.com/aphelion137/adaptive-quiz-2025/commit/340ceab)
 
 ### 3. 퀴즈를 푸는 도중 대시보드로 빠짐
 
@@ -52,7 +52,7 @@
 
 - **해결**: 푼 문제 수나 제출 여부로 잠금을 풀지 않고, [완료하기]를 누를 때까지 잠근다.
 - **결과**: 문제 수와 관계없이 마지막 문제와 결과 화면까지 이어진다.
-- **커밋**: 첫 판 [`ebbcce5`](https://github.com/aphelion137/adaptive-quiz-platform/commit/ebbcce5), 고친 곳 [`340ceab`](https://github.com/aphelion137/adaptive-quiz-platform/commit/340ceab)
+- **커밋**: 첫 판 [`ebbcce5`](https://github.com/aphelion137/adaptive-quiz-2025/commit/ebbcce5), 고친 곳 [`340ceab`](https://github.com/aphelion137/adaptive-quiz-2025/commit/340ceab)
 
 ### 4. 기록 시각에 모양만 같은 하이픈이 섞임
 
@@ -60,7 +60,7 @@
 - **원인**: 저장할 때의 날짜 서식 문자열 `"%Y‑%m‑%d"` 안에 U+2011이 들어 있었다. 눈으로는 구분되지 않는다.
 - **해결**: 서식 문자열을 일반 하이픈으로 바꿨다. 이미 저장된 기록을 위해 읽는 쪽의 치환은 남겼다.
 - **결과**: 새 기록은 표준 형식으로 저장된다.
-- **커밋**: 첫 판 [`ebbcce5`](https://github.com/aphelion137/adaptive-quiz-platform/commit/ebbcce5), 고친 곳 [`a726b3f`](https://github.com/aphelion137/adaptive-quiz-platform/commit/a726b3f)
+- **커밋**: 첫 판 [`ebbcce5`](https://github.com/aphelion137/adaptive-quiz-2025/commit/ebbcce5), 고친 곳 [`a726b3f`](https://github.com/aphelion137/adaptive-quiz-2025/commit/a726b3f)
 
 ## 2026-12 정리
 
@@ -70,7 +70,7 @@
 - **원인**: 코드에서 쓰지 않는 `playsound==1.3.0`의 빌드가 실패했다. 코드가 쓰는 `matplotlib`은 목록에 없었다.
 - **해결**: `playsound`를 빼고 `matplotlib`과 그 의존성을 판까지 적었다.
 - **결과**: 빈 가상환경에서 설치와 실행이 된다.
-- **커밋**: [`c3a46dc`](https://github.com/aphelion137/adaptive-quiz-platform/commit/c3a46dc)
+- **커밋**: [`c3a46dc`](https://github.com/aphelion137/adaptive-quiz-2025/commit/c3a46dc)
 
 ### 6. 퀴즈 결과가 두 번씩 저장됨
 
@@ -86,9 +86,9 @@
   ```
 
 - **결과**: 같은 시험 스크립트로 고치기 전에는 네 퀴즈 모두 1회 응시에 2건, 고친 뒤에는 5회 응시에 5건이 남았다.
-- **커밋**: [`41d4dc2`](https://github.com/aphelion137/adaptive-quiz-platform/commit/41d4dc2)
+- **커밋**: [`41d4dc2`](https://github.com/aphelion137/adaptive-quiz-2025/commit/41d4dc2)
 
 ## 그 밖의 작은 수정 (2026-12)
 
-- 기록 파일을 UTF-8로 저장 [`10821ac`](https://github.com/aphelion137/adaptive-quiz-platform/commit/10821ac)
-- 도형 문제 번호가 마크다운 목록 문법으로 사라지던 것 [`c736313`](https://github.com/aphelion137/adaptive-quiz-platform/commit/c736313)
+- 기록 파일을 UTF-8로 저장 [`10821ac`](https://github.com/aphelion137/adaptive-quiz-2025/commit/10821ac)
+- 도형 문제 번호가 마크다운 목록 문법으로 사라지던 것 [`c736313`](https://github.com/aphelion137/adaptive-quiz-2025/commit/c736313)

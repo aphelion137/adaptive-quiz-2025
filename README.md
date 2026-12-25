@@ -1,4 +1,4 @@
-# adaptive-quiz-platform
+# adaptive-quiz
 
 7~10세 어린이를 위한 학습 게임 모음. 받아쓰기 · 수학 · 영단어 · 도형 퀴즈를 풀면 최고 정답률에 따라 등급이 오르고 문제 수가 늘어난다.
 
@@ -11,14 +11,13 @@
 필요한 것: Python 3.11 ~ 3.13, 인터넷(설치와 받아쓰기 음성). API 키나 환경 변수는 없다.
 
 ```bash
-git clone https://github.com/aphelion137/adaptive-quiz-platform.git
-cd adaptive-quiz-platform
+git clone https://github.com/aphelion137/adaptive-quiz-2025.git
+cd adaptive-quiz-2025
 ./run.sh
 ```
 
 `run.sh`는 `.venv`를 만들고 의존성을 설치한 뒤 앱을 띄운다. 브라우저에서 <http://localhost:8501>을 열어 「학습 게임 모음」과 이름 입력칸이 보이면 된 것이다. 아무 이름이나 넣고 시작한다.
 
-`run.sh`가 없다고 나오면 아직 main에 합치기 전이다. `git switch cleanup/2026-12` 뒤에 다시 실행한다.
 
 Windows는 `run.sh` 대신 아래를 쓴다. Windows에서는 실행해 확인하지 않았다.
 
